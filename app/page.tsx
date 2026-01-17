@@ -181,9 +181,6 @@ export default function Home() {
       <div className={`${theme.headerBg} ${theme.headerText} py-12 px-4 transition-all duration-500 animate-fade-in border-b`}>
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center gap-3 mb-4 animate-slide-down">
-            <div className="w-10 h-10 rounded-full gradient-anim-bg flex items-center justify-center animate-bounce-slow">
-              <span className="text-2xl">♻️</span>
-            </div>
             <h1 className="text-4xl font-bold animate-shimmer">WasteWise AI</h1>
             {isLiveMode && (
               <div className="ml-auto flex items-center gap-2">

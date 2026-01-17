@@ -35,15 +35,12 @@ export class HuggingFaceWasteAPI {
 
   async classifyImage(imageFile: File | Blob): Promise<WasteAPIResult | null> {
     try {
-      if (!this.apiToken || this.apiToken === "hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx") {
-        return null
-      }
-
       const formData = new FormData()
       formData.append('file', imageFile)
 
       const headers: HeadersInit = {}
-      // Only add Authorization header if token is provided
+      // Only add Authorization header if valid token is provided
+      // Hugging Face API can work without token for limited requests
       if (this.apiToken && this.apiToken !== 'hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx') {
         headers['Authorization'] = `Bearer ${this.apiToken}`
       }
@@ -216,13 +213,11 @@ export class NyckelWasteAPI {
       }
 
       const formData = new FormData()
-      // Try 'data' field first (Nyckel standard), fallback to 'file' if needed
+      // Nyckel API uses 'data' field for image upload
       formData.append('data', imageFile)
 
-      const headers: HeadersInit = {}
-      // Add API token if provided
-      if (this.apiToken) {
-        headers['Authorization'] = `Bearer ${this.apiToken}`
+      const headers: HeadersInit = {
+        'Authorization': `Bearer ${this.apiToken}`
       }
 
       const response = await fetch(this.apiUrl, {

@@ -172,7 +172,7 @@ export default function PredictionResult({ prediction, selectedImage, onReset, d
           className={`overflow-hidden border-2 ${dangerStyling.borderColor} transition-all duration-500 animate-slide-up hover:shadow-lg hover-tilt`}
         >
           <img
-            src={selectedImage || "/placeholder.svg"}
+            src={selectedImage || ""}
             alt="Analyzed waste"
             className="w-full aspect-video object-contain p-4 bg-muted animate-fade-in animate-scale-in"
           />

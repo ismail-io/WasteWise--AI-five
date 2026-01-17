@@ -109,7 +109,7 @@ export default function ImageUploader({ onImageSelect, selectedImage }: ImageUpl
         <div className="space-y-4">
           <div className="relative w-full bg-muted rounded-lg overflow-hidden">
             <img
-              src={selectedImage || "/placeholder.svg"}
+              src={selectedImage || ""}
               alt="Selected waste item"
               className="w-full aspect-video object-contain"
             />

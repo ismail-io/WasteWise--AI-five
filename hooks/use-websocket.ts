@@ -27,7 +27,7 @@ export function useWebSocket(options: UseWebSocketOptions = {}) {
 
   const ws = useRef<WebSocket | null>(null)
   const reconnectCount = useRef(0)
-  const reconnectTimeout = useRef<NodeJS.Timeout>()
+  const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const connect = useCallback(() => {
     if (ws.current?.readyState === WebSocket.OPEN) {
